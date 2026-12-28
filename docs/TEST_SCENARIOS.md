@@ -45,19 +45,66 @@ curl https://tugas4.wiskaton.id/health
 curl -X POST https://tugas4.wiskaton.id/predict \
   -H "Content-Type: application/json" \
   -d '{
-    "features": {
-      "Destination Port": 443,
-      "Flow Duration": 5000000,
-      "Total Fwd Packets": 10,
-      "Flow Packets/s": 2000.0,
-      "Flow IAT Mean": 500000.0
-    },
-    "src_ip": "10.0.0.5",
-    "dst_ip": "10.0.0.2"
-  }'
+  "features": {
+    "Destination Port": 443.0,
+    "Flow Duration": 9712240.0,
+    "Total Fwd Packets": 8.0,
+    "Total Length of Fwd Packets": 365.0,
+    "Fwd Packet Length Max": 209.0,
+    "Fwd Packet Length Min": 0.0,
+    "Fwd Packet Length Mean": 45.625,
+    "Fwd Packet Length Std": 78.4527837984,
+    "Bwd Packet Length Max": 1460.0,
+    "Bwd Packet Length Min": 0.0,
+    "Bwd Packet Length Mean": 688.0,
+    "Bwd Packet Length Std": 660.06969329,
+    "Flow Bytes/s": 533.4505737091,
+    "Flow Packets/s": 1.5444428886,
+    "Flow IAT Mean": 693731.428571429,
+    "Flow IAT Std": 2557957.84515559,
+    "Flow IAT Max": 9580922.0,
+    "Flow IAT Min": 31.0,
+    "Fwd IAT Total": 9712240.0,
+    "Fwd IAT Mean": 1387462.85714286,
+    "Fwd IAT Std": 3613073.32906735,
+    "Fwd IAT Max": 9580922.0,
+    "Fwd IAT Min": 103.0,
+    "Bwd IAT Total": 54544.0,
+    "Bwd IAT Mean": 9090.6666666667,
+    "Bwd IAT Std": 13790.8321818035,
+    "Bwd IAT Max": 29592.0,
+    "Bwd IAT Min": 174.0,
+    "Fwd Header Length": 172.0,
+    "Bwd Header Length": 152.0,
+    "Fwd Packets/s": 0.8237028739,
+    "Bwd Packets/s": 0.7207400147,
+    "Min Packet Length": 0.0,
+    "Max Packet Length": 1460.0,
+    "Packet Length Mean": 323.8125,
+    "Packet Length Std": 536.0114698711,
+    "Packet Length Variance": 287308.295833333,
+    "FIN Flag Count": 0.0,
+    "PSH Flag Count": 1.0,
+    "ACK Flag Count": 0.0,
+    "Average Packet Size": 345.4,
+    "Subflow Fwd Bytes": 365.0,
+    "Init_Win_bytes_forward": 8192.0,
+    "Init_Win_bytes_backward": 946.0,
+    "act_data_pkt_fwd": 7.0,
+    "min_seg_size_forward": 20.0,
+    "Active Mean": 0.0,
+    "Active Max": 0.0,
+    "Active Min": 0.0,
+    "Idle Mean": 0.0,
+    "Idle Max": 0.0,
+    "Idle Min": 0.0
+  },
+  "src_ip": "10.0.0.5",
+  "dst_ip": "10.0.0.2"
+}'
 ```
 
-> Catatan: fitur yang tidak dikirim dianggap 0. Untuk uji akurat, gunakan baris asli dari `data/cicids2017_cleaned.csv` berlabel `BENIGN`.
+> Catatan: API **mewajibkan semua 52 fitur** CICIDS2017. Perintah di atas memakai baris asli dari `data/cicids2017_cleaned.csv` berlabel `Normal Traffic` (BENIGN).
 
 **Kriteria lulus:**
 - HTTP 200
@@ -75,17 +122,66 @@ curl -X POST https://tugas4.wiskaton.id/predict \
 curl -X POST https://tugas4.wiskaton.id/predict \
   -H "Content-Type: application/json" \
   -d '{
-    "features": {
-      "Destination Port": 21,
-      "Flow Duration": 1000,
-      "Total Fwd Packets": 1,
-      "Flow Packets/s": 100000.0,
-      "Flow IAT Mean": 100.0
-    },
-    "src_ip": "10.0.0.99",
-    "dst_ip": "10.0.0.2"
-  }'
+  "features": {
+    "Destination Port": 80.0,
+    "Flow Duration": 98423753.0,
+    "Total Fwd Packets": 7.0,
+    "Total Length of Fwd Packets": 349.0,
+    "Fwd Packet Length Max": 343.0,
+    "Fwd Packet Length Min": 0.0,
+    "Fwd Packet Length Mean": 49.85714286,
+    "Fwd Packet Length Std": 129.2831886,
+    "Bwd Packet Length Max": 4344.0,
+    "Bwd Packet Length Min": 0.0,
+    "Bwd Packet Length Mean": 1932.5,
+    "Bwd Packet Length Std": 1754.831473,
+    "Flow Bytes/s": 121.3528202,
+    "Flow Packets/s": 0.132081938,
+    "Flow IAT Mean": 8201979.417,
+    "Flow IAT Std": 28400000.0,
+    "Flow IAT Max": 98400000.0,
+    "Flow IAT Min": 1.0,
+    "Fwd IAT Total": 98400000.0,
+    "Fwd IAT Mean": 16400000.0,
+    "Fwd IAT Std": 40200000.0,
+    "Fwd IAT Max": 98400000.0,
+    "Fwd IAT Min": 1.0,
+    "Bwd IAT Total": 42507.0,
+    "Bwd IAT Mean": 8501.4,
+    "Bwd IAT Std": 13179.93028,
+    "Bwd IAT Max": 30193.0,
+    "Bwd IAT Min": 50.0,
+    "Fwd Header Length": 220.0,
+    "Bwd Header Length": 200.0,
+    "Fwd Packets/s": 0.071121043,
+    "Bwd Packets/s": 0.060960894,
+    "Min Packet Length": 0.0,
+    "Max Packet Length": 4344.0,
+    "Packet Length Mean": 853.1428571,
+    "Packet Length Std": 1460.565004,
+    "Packet Length Variance": 2133250.132,
+    "FIN Flag Count": 0.0,
+    "PSH Flag Count": 0.0,
+    "ACK Flag Count": 1.0,
+    "Average Packet Size": 918.7692308,
+    "Subflow Fwd Bytes": 349.0,
+    "Init_Win_bytes_forward": 251.0,
+    "Init_Win_bytes_backward": 235.0,
+    "act_data_pkt_fwd": 2.0,
+    "min_seg_size_forward": 20.0,
+    "Active Mean": 3000.0,
+    "Active Max": 3000.0,
+    "Active Min": 3000.0,
+    "Idle Mean": 98400000.0,
+    "Idle Max": 98400000.0,
+    "Idle Min": 98400000.0
+  },
+  "src_ip": "10.0.0.5",
+  "dst_ip": "10.0.0.2"
+}'
 ```
+
+> Catatan: perintah di atas memakai baris asli dari dataset berlabel `DoS` (52 fitur lengkap).
 
 **Kriteria lulus:**
 - HTTP 200
