@@ -183,6 +183,12 @@ def demo_flows() -> dict:
     p = Path(__file__).resolve().parent / "demo_flows.json"
     return json.loads(p.read_text())
 
+@app.get("/scenarios", include_in_schema=False)
+def scenarios() -> list[dict]:
+    """Test scenario metadata for the sidebar."""
+    p = Path(__file__).resolve().parent / "scenarios.json"
+    return json.loads(p.read_text())
+
 @app.get("/", include_in_schema=False)
 def index() -> HTMLResponse:
     rows = "".join(
@@ -199,16 +205,34 @@ def index() -> HTMLResponse:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-IDS Layer 3 Inference Engine</title>
 <style>
-body{{font-family:ui-monospace,Menlo,Consolas,monospace;max-width:860px;margin:2rem auto;padding:0 1rem;color:#e6e6e6;background:#111}}
+body{{font-family:ui-monospace,Menlo,Consolas,monospace;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#e6e6e6;background:#111}}
+#layout{{display:flex;gap:1.5rem;align-items:flex-start}}
+#sidebar{{width:300px;flex-shrink:0;background:#161616;border:1px solid #333;border-radius:6px;padding:.8rem;max-height:80vh;overflow-y:auto;position:sticky;top:2rem}}
+#main{{flex:1;min-width:0}}
 h1{{font-size:1.2rem}} code{{background:#222;padding:.1rem .35rem;border-radius:4px}}
 table{{border-collapse:collapse;width:100%;margin:1rem 0}} td{{padding:.4rem .6rem;border-bottom:1px solid #333;vertical-align:top}}
 a{{color:#6cf}}
+.scn{{border-bottom:1px solid #2a2a2a}}
+.scn-head{{display:flex;justify-content:space-between;align-items:center;padding:.45rem .2rem;cursor:pointer;user-select:none}}
+.scn-head:hover{{background:#1f1f1f}}
+.scn-head .num{{color:#6cf;font-size:.78rem;margin-right:.5rem}}
+.scn-head .arrow{{color:#888;font-size:.7rem;transition:transform .15s}}
+.scn.open .scn-head .arrow{{transform:rotate(90deg)}}
+.scn-body{{display:none;padding:.2rem .2rem .6rem .2rem;font-size:.78rem;color:#bbb}}
+.scn.open .scn-body{{display:block}}
+.scn-body pre{{background:#000;border:1px solid #2a2a2a;border-radius:4px;padding:.5rem;overflow-x:auto;font-size:.7rem;color:#9c9;margin:.4rem 0;white-space:pre-wrap;word-break:break-all}}
 #term{{background:#000;border:1px solid #333;border-radius:6px;padding:.8rem;height:340px;overflow-y:auto;font-size:.85rem;line-height:1.5;white-space:pre-wrap;word-break:break-all}}
 #cmd{{width:100%;box-sizing:border-box;background:#000;color:#6f6;border:1px solid #333;border-radius:6px;padding:.6rem;font-family:inherit;font-size:.85rem}}
 .btn{{background:#222;color:#e6e6e6;border:1px solid #444;border-radius:4px;padding:.3rem .6rem;margin:.15rem;cursor:pointer;font-family:inherit;font-size:.78rem}}
 .btn:hover{{background:#333}}
 .out-ok{{color:#6f6}} .out-warn{{color:#fc6}} .out-err{{color:#f66}} .out-dim{{color:#888}}
 </style></head><body>
+<div id="layout">
+<aside id="sidebar">
+<h1 style="font-size:.95rem;margin:.2rem 0 .6rem">Skenario Pengujian</h1>
+<div id="scn-list"><span class="out-dim">memuat...</span></div>
+</aside>
+<div id="main">
 <h1>AI-IDS Layer 3 Inference Engine</h1>
 <p>API deteksi intrusi berbasis machine learning (CICIDS2017, HistGradientBoosting).</p>
 <h2>Anggota Kelompok</h2>
@@ -235,6 +259,8 @@ a{{color:#6cf}}
 </div>
 <h2>Endpoint</h2>
 <table>{rows}</table>
+</div>
+</div>
 <script>
 const term = document.getElementById('term');
 const cmd = document.getElementById('cmd');
@@ -327,6 +353,31 @@ cmd.addEventListener('keydown', async e => {{
   }}
 }});
 print('AI-IDS Terminal — ketik "help" untuk daftar perintah, atau klik tombol di bawah.', 'out-dim');
+
+// ---- sidebar: expand/collapse test scenarios ----
+async function loadSidebar() {{
+  try {{
+    const data = await (await fetch('/scenarios')).json();
+    const list = document.getElementById('scn-list');
+    list.innerHTML = '';
+    for (const s of data) {{
+      const div = document.createElement('div');
+      div.className = 'scn';
+      const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      div.innerHTML = `
+        <div class="scn-head"><span><span class="num">${{esc(s.num)}}</span>${{esc(s.title)}}</span><span class="arrow">▶</span></div>
+        <div class="scn-body">
+          ${{s.tujuan ? `<p>${{esc(s.tujuan)}}</p>` : ''}}
+          ${{s.cmd ? `<pre>${{esc(s.cmd)}}</pre>` : ''}}
+        </div>`;
+      div.querySelector('.scn-head').addEventListener('click', () => div.classList.toggle('open'));
+      list.appendChild(div);
+    }}
+  }} catch (e) {{
+    document.getElementById('scn-list').textContent = 'gagal memuat skenario';
+  }}
+}}
+loadSidebar();
 </script>
 </body></html>""")
 
