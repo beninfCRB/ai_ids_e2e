@@ -97,7 +97,7 @@ def main() -> None:
 
     print("\n" + "=" * 70)
     print("Selesai. Statistik inferensi:")
-    s = json.load(urllib.request.urlopen(BASE + "/stats", context=_ssl_ctx()))
+    s = json.load(urllib.request.urlopen(urllib.request.Request(BASE + "/stats", headers={"User-Agent": "ai-ids-demo/1.0"}), context=_ssl_ctx()))
     print(f"  total request : {s['n_requests']}")
     print(f"  latensi p50   : {s['latency_ms']['p50']:.1f} ms")
     print(f"  latensi p95   : {s['latency_ms']['p95']:.1f} ms")
