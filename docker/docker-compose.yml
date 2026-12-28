@@ -8,10 +8,11 @@ services:
       dockerfile: docker/Dockerfile
     image: ai-ids/layer3-ai:1.0
     container_name: aiids-layer3-ai
-    ports:
-      # host port configurable via env (Coolify: AIIDS_LAYER3_PORT) to avoid
-      # conflicts with other stacks on the same server; container stays 8000
-      - "${AIIDS_LAYER3_PORT:-8000}:8000"
+    # no host port publish: Coolify proxies via the internal network
+    # (Domains field). Set AIIDS_LAYER3_PORT to publish a host port only
+    # if you access the API directly by IP:port.
+    expose:
+      - "8000"
     environment:
       AI_MODEL_PATH: /app/artifacts/model.pkl
       PYTHONPATH: /app
