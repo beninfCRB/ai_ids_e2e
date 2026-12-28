@@ -177,6 +177,12 @@ def _alert(flow: Flow, score: float, top: list[dict], mitre: dict, latency_ms: f
 
 
 # ------------------------------------------------------------------- endpoints
+@app.get("/demo_flows", include_in_schema=False)
+def demo_flows() -> dict:
+    """Real dataset flows for the web terminal demo."""
+    p = Path(__file__).resolve().parent / "demo_flows.json"
+    return json.loads(p.read_text())
+
 @app.get("/", include_in_schema=False)
 def index() -> HTMLResponse:
     rows = "".join(
@@ -193,10 +199,15 @@ def index() -> HTMLResponse:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-IDS Layer 3 Inference Engine</title>
 <style>
-body{{font-family:ui-monospace,Menlo,Consolas,monospace;max-width:760px;margin:3rem auto;padding:0 1rem;color:#e6e6e6;background:#111}}
+body{{font-family:ui-monospace,Menlo,Consolas,monospace;max-width:860px;margin:2rem auto;padding:0 1rem;color:#e6e6e6;background:#111}}
 h1{{font-size:1.2rem}} code{{background:#222;padding:.1rem .35rem;border-radius:4px}}
 table{{border-collapse:collapse;width:100%;margin:1rem 0}} td{{padding:.4rem .6rem;border-bottom:1px solid #333;vertical-align:top}}
 a{{color:#6cf}}
+#term{{background:#000;border:1px solid #333;border-radius:6px;padding:.8rem;height:340px;overflow-y:auto;font-size:.85rem;line-height:1.5;white-space:pre-wrap;word-break:break-all}}
+#cmd{{width:100%;box-sizing:border-box;background:#000;color:#6f6;border:1px solid #333;border-radius:6px;padding:.6rem;font-family:inherit;font-size:.85rem}}
+.btn{{background:#222;color:#e6e6e6;border:1px solid #444;border-radius:4px;padding:.3rem .6rem;margin:.15rem;cursor:pointer;font-family:inherit;font-size:.78rem}}
+.btn:hover{{background:#333}}
+.out-ok{{color:#6f6}} .out-warn{{color:#fc6}} .out-err{{color:#f66}} .out-dim{{color:#888}}
 </style></head><body>
 <h1>AI-IDS Layer 3 Inference Engine</h1>
 <p>API deteksi intrusi berbasis machine learning (CICIDS2017, HistGradientBoosting).</p>
@@ -206,16 +217,117 @@ a{{color:#6cf}}
 <li>Gilang Pratami</li>
 <li>M. Ricky Perdana</li>
 </ul>
+<h2>Terminal Simulasi</h2>
+<p class="out-dim">Klik tombol untuk menjalankan perintah, atau ketik sendiri di bawah. Perintah: <code>help</code>, <code>health</code>, <code>stats</code>, <code>benign</code>, <code>attack &lt;keluarga&gt;</code> (port_scanning|brute_force|dos|web_attacks|bots), <code>all</code>, <code>clear</code>.</p>
+<div id="term"></div>
+<input id="cmd" placeholder="ketik perintah... (help)" autocomplete="off">
+<div style="margin:.5rem 0">
+<button class="btn" onclick="run('health')">health</button>
+<button class="btn" onclick="run('stats')">stats</button>
+<button class="btn" onclick="run('benign')">benign</button>
+<button class="btn" onclick="run('attack port_scanning')">port_scanning</button>
+<button class="btn" onclick="run('attack brute_force')">brute_force</button>
+<button class="btn" onclick="run('attack dos')">dos</button>
+<button class="btn" onclick="run('attack web_attacks')">web_attacks</button>
+<button class="btn" onclick="run('attack bots')">bots</button>
+<button class="btn" onclick="run('all')">all</button>
+<button class="btn" onclick="run('clear')">clear</button>
+</div>
 <h2>Endpoint</h2>
 <table>{rows}</table>
-<h2>Contoh Uji</h2>
-<pre>curl {''}https://tugas4.wiskaton.id/health
-
-curl -X POST https://tugas4.wiskaton.id/predict \\
-  -H "Content-Type: application/json" \\
-  -d '{{"features":{{"Destination Port":443,"Flow Duration":5000000,
-        "Total Fwd Packets":10,"Flow Packets/s":2000.0,
-        "Flow IAT Mean":500000.0}}}}'</pre>
+<script>
+const term = document.getElementById('term');
+const cmd = document.getElementById('cmd');
+let FLOWS = null;
+function print(text, cls) {{
+  const d = document.createElement('div');
+  if (cls) d.className = cls;
+  d.textContent = text;
+  term.appendChild(d);
+  term.scrollTop = term.scrollHeight;
+}}
+function printJSON(obj) {{
+  print(JSON.stringify(obj, null, 2), 'out-ok');
+}}
+async function api(path, opts) {{
+  const t0 = performance.now();
+  const r = await fetch(path, opts);
+  const j = await r.json();
+  return {{status: r.status, body: j, ms: Math.round(performance.now() - t0)}};
+}}
+function showPredict(res) {{
+  const b = res.body;
+  print(`-> HTTP ${{res.status}} (${{res.ms}} ms)`, res.status === 200 ? 'out-dim' : 'out-err');
+  if (res.status !== 200) {{ printJSON(b); return; }}
+  const sev = b.severity === 'critical' ? 'out-err' : (b.severity === 'high' ? 'out-warn' : 'out-ok');
+  print(`threat_score = ${{b.threat_score.toFixed(4)}}   severity = ${{b.severity}}`, sev);
+  print(`mitre = ${{b.mitre.technique_id}} (${{b.mitre.technique}})  family = ${{b.mitre.family}}  latency = ${{b.inference_latency_ms}} ms`, 'out-dim');
+  const top = (b.xai.top_features || []).slice(0, 3).map(f => `${{f.feature}}: ${{f.contribution.toFixed(3)}}`).join('  ');
+  print(`xai top: ${{top}}`, 'out-dim');
+}}
+async function doHealth() {{
+  print('$ health');
+  const r = await api('/health');
+  print(`status=${{r.body.status}}  model_loaded=${{r.body.model_loaded}}  n_features=${{r.body.n_features}}  threshold=${{r.body.threshold}}`, r.status === 200 ? 'out-ok' : 'out-err');
+}}
+async function doStats() {{
+  print('$ stats');
+  const r = await api('/stats');
+  printJSON(r.body);
+}}
+async function doPredict(label) {{
+  if (!FLOWS) FLOWS = await (await fetch('/demo_flows')).json();
+  const feats = FLOWS[label];
+  if (!feats) {{ print(`keluarga tidak dikenal: ${{label}}`, 'out-err'); return; }}
+  const r = await api('/predict', {{
+    method: 'POST', headers: {{'Content-Type': 'application/json'}},
+    body: JSON.stringify({{features: feats, src_ip: '203.0.113.99', dst_ip: '10.0.0.2'}})
+  }});
+  showPredict(r);
+}}
+async function run(line) {{
+  const parts = line.trim().split(/\\s+/);
+  const c = parts[0];
+  try {{
+    if (c === 'clear') {{ term.innerHTML = ''; return; }}
+    else if (c === 'help') {{
+      print('Perintah tersedia:', 'out-dim');
+      print('  health                  - cek status service & model');
+      print('  stats                   - statistik inferensi');
+      print('  benign                  - kirim flow normal (Normal Traffic)');
+      print('  attack <keluarga>       - kirim flow serangan: port_scanning | brute_force | dos | web_attacks | bots');
+      print('  all                     - jalankan semua simulasi');
+      print('  clear                   - bersihkan terminal');
+    }}
+    else if (c === 'health') await doHealth();
+    else if (c === 'stats') await doStats();
+    else if (c === 'benign') {{ print('$ benign'); await doPredict('Normal Traffic'); }}
+    else if (c === 'attack') {{
+      print('$ attack ' + (parts[1] || ''));
+      if (!parts[1]) {{ print('usage: attack <port_scanning|brute_force|dos|web_attacks|bots>', 'out-warn'); return; }}
+      await doPredict(parts[1]);
+    }}
+    else if (c === 'all') {{
+      print('$ all');
+      await doHealth();
+      print('$ benign'); await doPredict('Normal Traffic');
+      for (const f of ['port_scanning','brute_force','dos','web_attacks','bots']) {{
+        print('$ attack ' + f); await doPredict(f);
+      }}
+    }}
+    else if (c) print(`perintah tidak dikenal: ${{c}} (ketik help)`, 'out-warn');
+  }} catch (e) {{
+    print('error: ' + e.message, 'out-err');
+  }}
+}}
+cmd.addEventListener('keydown', async e => {{
+  if (e.key === 'Enter') {{
+    const v = cmd.value; cmd.value = '';
+    if (v.trim()) await run(v);
+  }}
+}});
+print('AI-IDS Terminal — ketik "help" untuk daftar perintah, atau klik tombol di bawah.', 'out-dim');
+</script>
 </body></html>""")
 
 
