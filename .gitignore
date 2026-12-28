@@ -18,3 +18,7 @@ paper/*.synctex.gz
 
 # OS
 .DS_Store
+
+# Paper: only the figures are versioned, everything else in paper/ is ignored
+paper/*
+!paper/figures/

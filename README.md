@@ -12,10 +12,11 @@ dijalankan end-to-end pada dataset **CICIDS2017** (2.520.751 flow, 52 fitur + la
 | **L4 SIEM Correlation** | Jendela korelasi 60 s, agregasi per `src_ip`, pembentukan incident | Python (in-memory index + dashboard) |
 | **L5 SOAR Response** | Playbook bertingkat (`observe → notify → contain`), **HITL gate**, whitelist, TTL rollback, audit trail | Python + JSONL audit |
 
-> Paper IEEE (8 halaman) ada di [`paper/main.pdf`](paper/main.pdf), sumber LaTeX di [`paper/main.tex`](paper/main.tex),
-> versi Indonesia di [`paper/artikel_id.docx`](paper/artikel_id.docx) (sumber [`paper/artikel_id.md`](paper/artikel_id.md)),
-> referensi terverifikasi (DOI) di [`paper/refs.bib`](paper/refs.bib).
-> Repositori: <https://github.com/beniNF/ai-ids-e2e>
+> Artikel ilmiah (versi Inggris `main.pdf` 8 halaman dan versi Indonesia `artikel_id.docx` dua kolom)
+> beserta sumber, `refs.bib`, dan pipeline build-nya **tidak di-commit** — hanya `paper/figures/` yang
+> masuk repo (lihat `.gitignore`). Berkas artikel dilampirkan terpisah pada pengumpulan tugas.
+> Gambar artikel: [`paper/figures/`](paper/figures/).
+> Repositori: <https://github.com/beninfCRB/ai_ids_e2e>
 
 ---
 
@@ -69,8 +70,9 @@ ai-ids-e2e/
 ├── docker/                                # Dockerfile + docker-compose.yml (4 service)
 ├── artifacts/                             # model.pkl, model.onnx, model per-baseline
 ├── results/                               # semua metrik, alert JSONL, audit trail, dashboard
-├── paper/                                 # main.tex, main.pdf, artikel_id.md/.docx, refs.bib, figures/
-│   └── build/                             # pipeline docx dua kolom (lihat build/README.md)
+├── paper/                                 # hanya figures/ yang di-commit (sisanya di-.gitignore)
+│   ├── figures/                           # 8 gambar artikel (PNG)
+│   └── build/                             # (lokal, tidak di-commit) pipeline docx dua kolom
 └── data/                                  # (tidak di-commit) cicids2017_cleaned.csv
 ```
 
@@ -154,8 +156,11 @@ Empat service (`layer3-ai`, `pipeline`, `layer4-siem`, `layer5-soar`) pada jarin
 ### 3.6 Bangun paper
 
 ```bash
+python3 scripts/make_figures.py   # regenerasi 8 gambar di paper/figures/ dari results/
+
+# sumber artikel (paper/main.tex, artikel_id.md, refs.bib) dan build/ tidak ada di repo;
+# bila tersedia di working copy lokal:
 cd paper && tectonic main.tex     # atau: pdflatex main.tex && bibtex main && pdflatex main.tex (2x)
-python3 scripts/make_figures.py   # regenerasi 8 gambar dari results/
 bash build/build_docx.sh          # artikel_id.md -> artikel_id.docx (dua kolom, IEEE-style)
 ```
 
