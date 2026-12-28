@@ -151,17 +151,7 @@ Empat service (`layer3-ai`, `pipeline`, `layer4-siem`, `layer5-soar`) pada jarin
 
 > Catatan: daemon Docker tidak tersedia di lingkungan pengembangan tugas ini, sehingga
 > berkas compose ditulis dan divalidasi tetapi belum pernah dijalankan. Hal ini
-> dicatat sebagai keterbatasan pada paper (Bagian IV).
-
-### 3.6 Bangun paper
-
-```bash
-python3 scripts/make_figures.py   # regenerasi 8 gambar di paper/figures/ dari results/
-
-# sumber artikel (paper/main.tex, artikel_id.md, refs.bib) dan build/ tidak ada di repo;
-# bila tersedia di working copy lokal:
-cd paper && tectonic main.tex     # atau: pdflatex main.tex && bibtex main && pdflatex main.tex (2x)
-bash build/build_docx.sh          # artikel_id.md -> artikel_id.docx (dua kolom, IEEE-style)
+> dicatat sebagai keterbatasan pada paper (Bagian IV).build/build_docx.sh          # artikel_id.md -> artikel_id.docx (dua kolom, IEEE-style)
 ```
 
 ---
