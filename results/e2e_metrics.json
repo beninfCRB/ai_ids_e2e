@@ -1,0 +1,31 @@
+{
+  "demo": {
+    "mode": "streaming-demo",
+    "flows_processed": 4000,
+    "alerts_emitted": 25,
+    "incidents": 1001,
+    "soar_stats": {
+      "actions_total": 4002,
+      "pending_approval": 0,
+      "blocked_ips": 2,
+      "whitelist_size": 1
+    },
+    "siem_stats": {
+      "alerts_ingested": 2011,
+      "incidents": 1001,
+      "unique_src_ips": 11
+    },
+    "hitl_events": 1000,
+    "mttd_seconds": {
+      "mean": 0.0007,
+      "max": 0.2477,
+      "n": 1001
+    },
+    "mttr_seconds": {
+      "mean": 0.0001,
+      "max": 0.0003,
+      "n": 1000
+    },
+    "pending_approval": 0
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "n_events": 3110,
+  "n_alerts": 122,
+  "n_incidents": 55,
+  "per_family": {
+    "Port Scanning": {
+      "attacker_ip": "203.0.113.10",
+      "first_attack_t": 2.0,
+      "first_alert_t": 2.25,
+      "incident_t": 2.25,
+      "containment_t": null,
+      "mttd_s": 0.25,
+      "mttr_s": null,
+      "contained": false,
+      "whitelisted": true
+    },
+    "Brute Force": {
+      "attacker_ip": "203.0.113.20",
+      "first_attack_t": 4.0,
+      "first_alert_t": 4.25,
+      "incident_t": 4.25,
+      "containment_t": 4.75,
+      "mttd_s": 0.25,
+      "mttr_s": 0.5,
+      "contained": true,
+      "whitelisted": false
+    },
+    "DoS": {
+      "attacker_ip": "203.0.113.30",
+      "first_attack_t": 6.0,
+      "first_alert_t": 6.25,
+      "incident_t": 6.25,
+      "containment_t": 6.75,
+      "mttd_s": 0.25,
+      "mttr_s": 0.5,
+      "contained": true,
+      "whitelisted": false
+    },
+    "Web Attacks": {
+      "attacker_ip": "203.0.113.40",
+      "first_attack_t": 8.0,
+      "first_alert_t": 8.25,
+      "incident_t": 8.25,
+      "containment_t": 8.75,
+      "mttd_s": 0.25,
+      "mttr_s": 0.5,
+      "contained": true,
+      "whitelisted": false
+    }
+  },
+  "mttd_s": {
+    "Port Scanning": 0.25,
+    "Brute Force": 0.25,
+    "DoS": 0.25,
+    "Web Attacks": 0.25
+  },
+  "mttr_s": {
+    "Port Scanning": null,
+    "Brute Force": 0.5,
+    "DoS": 0.5,
+    "Web Attacks": 0.5
+  },
+  "validation": {
+    "whitelist_skipped": true,
+    "whitelist_blocked": false,
+    "rollback": {
+      "ip": "203.0.113.20",
+      "result": "executed",
+      "in_blocked_after": false
+    },
+    "hitl_pending_exercised": true,
+    "hitl_reviews": [
+      {
+        "incident_id": "INC-0016",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.426935,
+        "approved_at": 1798448342.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0017",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.426935,
+        "approved_at": 1798448342.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0018",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.426935,
+        "approved_at": 1798448342.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0019",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.426935,
+        "approved_at": 1798448342.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0020",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.426935,
+        "approved_at": 1798448342.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0021",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.426935,
+        "approved_at": 1798448342.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0022",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.676935,
+        "approved_at": 1798448343.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0023",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.676935,
+        "approved_at": 1798448343.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0024",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.676935,
+        "approved_at": 1798448343.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0025",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.676935,
+        "approved_at": 1798448343.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0026",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.676935,
+        "approved_at": 1798448343.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0027",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.676935,
+        "approved_at": 1798448343.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0028",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.926935,
+        "approved_at": 1798448343.426935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0029",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.926935,
+        "approved_at": 1798448343.426935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0030",
+        "src_ip": "203.0.113.20",
+        "pending_at": 1798448342.926935,
+        "approved_at": 1798448343.426935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0031",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.426935,
+        "approved_at": 1798448344.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0032",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.426935,
+        "approved_at": 1798448344.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0033",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.426935,
+        "approved_at": 1798448344.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0034",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.426935,
+        "approved_at": 1798448344.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0035",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.426935,
+        "approved_at": 1798448344.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0036",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.426935,
+        "approved_at": 1798448344.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0037",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.676935,
+        "approved_at": 1798448345.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0038",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.676935,
+        "approved_at": 1798448345.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0039",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.676935,
+        "approved_at": 1798448345.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0040",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.676935,
+        "approved_at": 1798448345.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0041",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.676935,
+        "approved_at": 1798448345.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0042",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.676935,
+        "approved_at": 1798448345.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0043",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.926935,
+        "approved_at": 1798448345.426935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0044",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.926935,
+        "approved_at": 1798448345.426935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0045",
+        "src_ip": "203.0.113.30",
+        "pending_at": 1798448344.926935,
+        "approved_at": 1798448345.426935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0046",
+        "src_ip": "203.0.113.40",
+        "pending_at": 1798448346.426935,
+        "approved_at": 1798448346.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0047",
+        "src_ip": "203.0.113.40",
+        "pending_at": 1798448346.426935,
+        "approved_at": 1798448346.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0048",
+        "src_ip": "203.0.113.40",
+        "pending_at": 1798448346.426935,
+        "approved_at": 1798448346.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0049",
+        "src_ip": "203.0.113.40",
+        "pending_at": 1798448346.426935,
+        "approved_at": 1798448346.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0050",
+        "src_ip": "203.0.113.40",
+        "pending_at": 1798448346.426935,
+        "approved_at": 1798448346.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0051",
+        "src_ip": "203.0.113.40",
+        "pending_at": 1798448346.426935,
+        "approved_at": 1798448346.926935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0052",
+        "src_ip": "203.0.113.40",
+        "pending_at": 1798448346.676935,
+        "approved_at": 1798448347.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0053",
+        "src_ip": "203.0.113.40",
+        "pending_at": 1798448346.676935,
+        "approved_at": 1798448347.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0054",
+        "src_ip": "203.0.113.40",
+        "pending_at": 1798448346.676935,
+        "approved_at": 1798448347.176935,
+        "review_latency_s": 0.5
+      },
+      {
+        "incident_id": "INC-0055",
+        "src_ip": "203.0.113.40",
+        "pending_at": 1798448346.676935,
+        "approved_at": 1798448347.176935,
+        "review_latency_s": 0.5
+      }
+    ],
+    "stages_exercised": [
+      "contain",
+      "guard",
+      "notify",
+      "observe",
+      "rollback"
+    ]
+  },
+  "soar_stats": {
+    "actions_total": 191,
+    "pending_approval": 0,
+    "blocked_ips": 2,
+    "whitelist_size": 1
+  },
+  "siem_stats": {
+    "alerts_ingested": 122,
+    "incidents": 55,
+    "unique_src_ips": 16
+  }
+}

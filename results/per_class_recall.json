@@ -1,0 +1,37 @@
+{
+  "Bots": {
+    "n": 487,
+    "detected": 484,
+    "recall": 0.9938
+  },
+  "Brute Force": {
+    "n": 2288,
+    "detected": 2288,
+    "recall": 1.0
+  },
+  "DDoS": {
+    "n": 10000,
+    "detected": 10000,
+    "recall": 1.0
+  },
+  "DoS": {
+    "n": 10000,
+    "detected": 10000,
+    "recall": 1.0
+  },
+  "Normal Traffic": {
+    "n": 30000,
+    "detected": 148,
+    "recall": 0.0049
+  },
+  "Port Scanning": {
+    "n": 10000,
+    "detected": 10000,
+    "recall": 1.0
+  },
+  "Web Attacks": {
+    "n": 536,
+    "detected": 536,
+    "recall": 1.0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "flows": 5000,
+  "alerts": 5000,
+  "incidents": 1562,
+  "elapsed_s": 1.341,
+  "flows_per_s": 3728.5,
+  "siem_stats": {
+    "alerts_ingested": 5000,
+    "incidents": 1562,
+    "unique_src_ips": 8
+  },
+  "soar_stats": {
+    "actions_total": 3182,
+    "pending_approval": 0,
+    "blocked_ips": 8,
+    "whitelist_size": 1
+  }
+}

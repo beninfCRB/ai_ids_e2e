@@ -1,0 +1,23 @@
+{
+  "n_flows_benchmarked": 2000,
+  "single_flow_scoring_ms": {
+    "p50": 2.7531,
+    "p95": 7.7891,
+    "p99": 13.0764,
+    "mean": 3.3045
+  },
+  "single_flow_full_alert_ms": {
+    "p50": 10.2907,
+    "p95": 17.1964,
+    "p99": 28.4482,
+    "mean": 11.8844
+  },
+  "batch_scoring_throughput_flows_s": 254793,
+  "batch_scoring_ms_per_flow": 0.0039,
+  "batch_alert_throughput_flows_s": 9898,
+  "batch_alert_ms_per_flow": 0.101,
+  "e2e_stream_throughput_flows_s": 147378,
+  "e2e_stream_ms_per_flow": 0.0068,
+  "hardware": "Apple Silicon (arm64), Python 3.14, numpy 2.5.4, pandas 3.1.0, scikit-learn 1.9.1",
+  "note": "XAI uses batched occlusion (52 cached-shape variants per flow in one predict_proba call)."
+}

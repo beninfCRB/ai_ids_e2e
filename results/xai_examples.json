@@ -1,0 +1,296 @@
+{
+  "Bots": {
+    "flow_index": 89,
+    "threat_score": 0.995,
+    "top_features": [
+      {
+        "feature": "Init_Win_bytes_forward",
+        "short": "init_win_fwd",
+        "value": 237.0,
+        "contribution": 0.9932
+      },
+      {
+        "feature": "Init_Win_bytes_backward",
+        "short": "init_win_bwd",
+        "value": 256.0,
+        "contribution": 0.9681
+      },
+      {
+        "feature": "Flow Bytes/s",
+        "short": "flow_bytes_s",
+        "value": 196721.3125,
+        "contribution": 0.3706
+      },
+      {
+        "feature": "Destination Port",
+        "short": "dst_port",
+        "value": 3395.0,
+        "contribution": 0.2718
+      },
+      {
+        "feature": "Bwd Packets/s",
+        "short": "bwd_packets_s",
+        "value": 16393.443359375,
+        "contribution": 0.0722
+      },
+      {
+        "feature": "Min Packet Length",
+        "short": "pkt_len_min",
+        "value": 6.0,
+        "contribution": 0.0438
+      }
+    ]
+  },
+  "Brute Force": {
+    "flow_index": 2,
+    "threat_score": 1.0,
+    "top_features": [
+      {
+        "feature": "Init_Win_bytes_backward",
+        "short": "init_win_bwd",
+        "value": 247.0,
+        "contribution": 0.1219
+      },
+      {
+        "feature": "min_seg_size_forward",
+        "short": "min_seg_size_fwd",
+        "value": 32.0,
+        "contribution": 0.0008
+      },
+      {
+        "feature": "Init_Win_bytes_forward",
+        "short": "init_win_fwd",
+        "value": 29200.0,
+        "contribution": 0.0005
+      },
+      {
+        "feature": "Fwd Header Length",
+        "short": "fwd_header_len",
+        "value": 680.0,
+        "contribution": 0.0003
+      },
+      {
+        "feature": "Total Fwd Packets",
+        "short": "fwd_packets",
+        "value": 21.0,
+        "contribution": 0.0003
+      },
+      {
+        "feature": "Fwd Packet Length Max",
+        "short": "fwd_pkt_len_max",
+        "value": 640.0,
+        "contribution": 0.0002
+      }
+    ]
+  },
+  "DDoS": {
+    "flow_index": 11,
+    "threat_score": 1.0,
+    "top_features": [
+      {
+        "feature": "Fwd Header Length",
+        "short": "fwd_header_len",
+        "value": 80.0,
+        "contribution": 0.0034
+      },
+      {
+        "feature": "Init_Win_bytes_forward",
+        "short": "init_win_fwd",
+        "value": 256.0,
+        "contribution": 0.0005
+      },
+      {
+        "feature": "Flow IAT Std",
+        "short": "flow_iat_std",
+        "value": 6411914.0,
+        "contribution": 0.0004
+      },
+      {
+        "feature": "Flow Duration",
+        "short": "flow_duration",
+        "value": 11105764.0,
+        "contribution": 0.0001
+      },
+      {
+        "feature": "Fwd IAT Total",
+        "short": "fwd_iat_total",
+        "value": 11100000.0,
+        "contribution": 0.0
+      },
+      {
+        "feature": "Idle Mean",
+        "short": "idle_mean",
+        "value": 11100000.0,
+        "contribution": 0.0
+      }
+    ]
+  },
+  "DoS": {
+    "flow_index": 0,
+    "threat_score": 0.992,
+    "top_features": [
+      {
+        "feature": "Fwd Header Length",
+        "short": "fwd_header_len",
+        "value": 280.0,
+        "contribution": 0.6248
+      },
+      {
+        "feature": "min_seg_size_forward",
+        "short": "min_seg_size_fwd",
+        "value": 40.0,
+        "contribution": 0.1362
+      },
+      {
+        "feature": "Flow IAT Min",
+        "short": "flow_iat_min",
+        "value": 996872.0,
+        "contribution": 0.0658
+      },
+      {
+        "feature": "Init_Win_bytes_forward",
+        "short": "init_win_fwd",
+        "value": 29200.0,
+        "contribution": 0.0239
+      },
+      {
+        "feature": "Fwd IAT Std",
+        "short": "fwd_iat_std",
+        "value": 11900000.0,
+        "contribution": 0.0226
+      },
+      {
+        "feature": "Fwd IAT Max",
+        "short": "fwd_iat_max",
+        "value": 32100000.0,
+        "contribution": 0.0117
+      }
+    ]
+  },
+  "Normal Traffic": {
+    "flow_index": 4,
+    "threat_score": 0.0,
+    "top_features": [
+      {
+        "feature": "Bwd Packet Length Min",
+        "short": "bwd_pkt_len_min",
+        "value": 111.0,
+        "contribution": -0.0006
+      },
+      {
+        "feature": "Total Length of Fwd Packets",
+        "short": "fwd_bytes",
+        "value": 51.0,
+        "contribution": -0.0001
+      },
+      {
+        "feature": "Bwd Packet Length Mean",
+        "short": "bwd_pkt_len_mean",
+        "value": 111.0,
+        "contribution": -0.0
+      },
+      {
+        "feature": "Init_Win_bytes_forward",
+        "short": "init_win_fwd",
+        "value": -1.0,
+        "contribution": -0.0
+      },
+      {
+        "feature": "Destination Port",
+        "short": "dst_port",
+        "value": 53.0,
+        "contribution": -0.0
+      },
+      {
+        "feature": "Fwd Packet Length Mean",
+        "short": "fwd_pkt_len_mean",
+        "value": 51.0,
+        "contribution": -0.0
+      }
+    ]
+  },
+  "Port Scanning": {
+    "flow_index": 3,
+    "threat_score": 0.9981,
+    "top_features": [
+      {
+        "feature": "Packet Length Std",
+        "short": "pkt_len_std",
+        "value": 2.309401035308838,
+        "contribution": 0.5563
+      },
+      {
+        "feature": "min_seg_size_forward",
+        "short": "min_seg_size_fwd",
+        "value": 24.0,
+        "contribution": 0.2435
+      },
+      {
+        "feature": "Bwd Packets/s",
+        "short": "bwd_packets_s",
+        "value": 17857.142578125,
+        "contribution": 0.1176
+      },
+      {
+        "feature": "Flow IAT Min",
+        "short": "flow_iat_min",
+        "value": 56.0,
+        "contribution": 0.069
+      },
+      {
+        "feature": "Destination Port",
+        "short": "dst_port",
+        "value": 53.0,
+        "contribution": 0.0176
+      },
+      {
+        "feature": "Init_Win_bytes_forward",
+        "short": "init_win_fwd",
+        "value": 1024.0,
+        "contribution": 0.0134
+      }
+    ]
+  },
+  "Web Attacks": {
+    "flow_index": 85,
+    "threat_score": 0.9999,
+    "top_features": [
+      {
+        "feature": "Fwd Header Length",
+        "short": "fwd_header_len",
+        "value": 104.0,
+        "contribution": 0.0336
+      },
+      {
+        "feature": "Fwd IAT Total",
+        "short": "fwd_iat_total",
+        "value": 5188857.0,
+        "contribution": 0.0063
+      },
+      {
+        "feature": "Init_Win_bytes_forward",
+        "short": "init_win_fwd",
+        "value": 29200.0,
+        "contribution": 0.0057
+      },
+      {
+        "feature": "min_seg_size_forward",
+        "short": "min_seg_size_fwd",
+        "value": 32.0,
+        "contribution": 0.0036
+      },
+      {
+        "feature": "Init_Win_bytes_backward",
+        "short": "init_win_bwd",
+        "value": 28960.0,
+        "contribution": 0.0008
+      },
+      {
+        "feature": "Fwd IAT Std",
+        "short": "fwd_iat_std",
+        "value": 3667591.0,
+        "contribution": 0.0002
+      }
+    ]
+  }
+}

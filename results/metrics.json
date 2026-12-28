@@ -1,0 +1,104 @@
+{
+  "LogisticRegression": {
+    "name": "LogisticRegression",
+    "threshold": 0.5,
+    "precision": 0.9213,
+    "recall": 0.9684,
+    "f1": 0.9443,
+    "fpr": 0.0918,
+    "tnr": 0.9082,
+    "roc_auc": 0.9804,
+    "confusion": {
+      "tn": 27246,
+      "fp": 2754,
+      "fn": 1052,
+      "tp": 32259
+    },
+    "support_test": 63311,
+    "attack_rate_test": 0.5261,
+    "fit_seconds": 1.04,
+    "predict_seconds": 0.003,
+    "latency_ms_per_flow": 0.0
+  },
+  "DecisionTree": {
+    "name": "DecisionTree",
+    "threshold": 0.5,
+    "precision": 0.9957,
+    "recall": 0.9988,
+    "f1": 0.9972,
+    "fpr": 0.004833,
+    "tnr": 0.995167,
+    "roc_auc": 0.9977,
+    "confusion": {
+      "tn": 29855,
+      "fp": 145,
+      "fn": 40,
+      "tp": 33271
+    },
+    "support_test": 63311,
+    "attack_rate_test": 0.5261,
+    "fit_seconds": 2.71,
+    "predict_seconds": 0.002,
+    "latency_ms_per_flow": 0.0
+  },
+  "RandomForest": {
+    "name": "RandomForest",
+    "threshold": 0.5,
+    "precision": 0.9986,
+    "recall": 0.9986,
+    "f1": 0.9986,
+    "fpr": 0.0015,
+    "tnr": 0.9985,
+    "roc_auc": 0.9997,
+    "confusion": {
+      "tn": 29955,
+      "fp": 45,
+      "fn": 47,
+      "tp": 33264
+    },
+    "support_test": 63311,
+    "attack_rate_test": 0.5261,
+    "fit_seconds": 5.16,
+    "predict_seconds": 0.053,
+    "latency_ms_per_flow": 0.0008
+  },
+  "HistGradientBoosting": {
+    "name": "HistGradientBoosting",
+    "threshold": 0.5,
+    "precision": 0.9984,
+    "recall": 0.9996,
+    "f1": 0.999,
+    "fpr": 0.0018,
+    "tnr": 0.9982,
+    "roc_auc": 1.0,
+    "confusion": {
+      "tn": 29946,
+      "fp": 54,
+      "fn": 13,
+      "tp": 33298
+    },
+    "support_test": 63311,
+    "attack_rate_test": 0.5261,
+    "fit_seconds": 4.42,
+    "predict_seconds": 0.178,
+    "latency_ms_per_flow": 0.0028
+  },
+  "HistGradientBoosting@tuned": {
+    "name": "HistGradientBoosting@tuned",
+    "threshold": 0.027985,
+    "precision": 0.9956,
+    "recall": 0.9999,
+    "f1": 0.9977,
+    "fpr": 0.004933,
+    "tnr": 0.995067,
+    "roc_auc": 1.0,
+    "confusion": {
+      "tn": 29852,
+      "fp": 148,
+      "fn": 3,
+      "tp": 33308
+    },
+    "support_test": 63311,
+    "attack_rate_test": 0.5261
+  }
+}

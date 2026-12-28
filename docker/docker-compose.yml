@@ -1,0 +1,98 @@
+services:
+  # -----------------------------------------------------------------------
+  # Layer 3 - AI Inference Engine (FastAPI, HistGradientBoosting + XAI)
+  # -----------------------------------------------------------------------
+  layer3-ai:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ai-ids/layer3-ai:1.0
+    container_name: aiids-layer3-ai
+    ports:
+      - "8000:8000"
+    environment:
+      AI_MODEL_PATH: /app/artifacts/model.pkl
+      PYTHONPATH: /app
+    volumes:
+      # mount results so the inference service can read/write evidence logs
+      - ../results:/app/results
+    networks:
+      - aiids-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # -----------------------------------------------------------------------
+  # Layer 1+2+4+5 - stream orchestrator
+  #   L1 collector (replay / Zeek)  -> L2 ingestion (clean + feature matrix)
+  #   -> L3 /predict (HTTP)         -> L4 SIEM correlation
+  #   -> L5 SOAR graduated response (HITL + whitelist + rollback)
+  # -----------------------------------------------------------------------
+  pipeline:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ai-ids/layer3-ai:1.0
+    container_name: aiids-pipeline
+    depends_on:
+      layer3-ai:
+        condition: service_healthy
+    environment:
+      PYTHONPATH: /app
+      AI_SERVICE_URL: http://layer3-ai:8000
+      AIIDS_MODE: stream
+    volumes:
+      - ../results:/app/results
+      - ../data:/app/data:ro
+    command: ["python3", "scripts/stream_runner.py", "--source", "replay", "--rate", "200", "--max", "20000"]
+    networks:
+      - aiids-net
+    restart: "no"
+
+  # -----------------------------------------------------------------------
+  # Layer 4 - SIEM correlation service (standalone, optional)
+  #   Consumes alerts from the shared JSONL spool produced by the pipeline.
+  # -----------------------------------------------------------------------
+  layer4-siem:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ai-ids/layer3-ai:1.0
+    container_name: aiids-layer4-siem
+    depends_on:
+      - layer3-ai
+    environment:
+      PYTHONPATH: /app
+    volumes:
+      - ../results:/app/results
+    command: ["python3", "src/layer4_siem/siem_service.py"]
+    networks:
+      - aiids-net
+    restart: unless-stopped
+
+  # -----------------------------------------------------------------------
+  # Layer 5 - SOAR engine (HITL approval via CLI / audit log)
+  # -----------------------------------------------------------------------
+  layer5-soar:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ai-ids/layer3-ai:1.0
+    container_name: aiids-layer5-soar
+    depends_on:
+      - layer4-siem
+    environment:
+      PYTHONPATH: /app
+    volumes:
+      - ../results:/app/results
+    command: ["python3", "src/layer5_soar/soar_service.py"]
+    networks:
+      - aiids-net
+    restart: unless-stopped
+
+networks:
+  aiids-net:
+    driver: bridge
