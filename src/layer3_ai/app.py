@@ -303,8 +303,17 @@ async function doStats() {{
 }}
 async function doPredict(label) {{
   if (!FLOWS) FLOWS = await (await fetch('/demo_flows')).json();
-  const feats = FLOWS[label];
-  if (!feats) {{ print(`keluarga tidak dikenal: ${{label}}`, 'out-err'); return; }}
+  const ALIAS = {{
+    'port_scanning': 'Port Scanning', 'port scan': 'Port Scanning', 'portscanning': 'Port Scanning',
+    'brute_force': 'Brute Force', 'bruteforce': 'Brute Force',
+    'dos': 'DoS', 'ddos': 'DoS',
+    'web_attacks': 'Web Attacks', 'webattacks': 'Web Attacks', 'web': 'Web Attacks',
+    'bots': 'Bots', 'bot': 'Bots',
+    'benign': 'Normal Traffic', 'normal': 'Normal Traffic'
+  }};
+  const key = ALIAS[String(label).toLowerCase().trim()] || label;
+  const feats = FLOWS[key];
+  if (!feats) {{ print(`keluarga tidak dikenal: ${{label}} (pilihan: port_scanning, brute_force, dos, web_attacks, bots)`, 'out-err'); return; }}
   const r = await api('/predict', {{
     method: 'POST', headers: {{'Content-Type': 'application/json'}},
     body: JSON.stringify({{features: feats, src_ip: '203.0.113.99', dst_ip: '10.0.0.2'}})
