@@ -67,7 +67,8 @@ ai-ids-e2e/
 │   ├── stream_runner.py                   # orkestrator streaming (entrypoint container)
 │   └── make_figures.py                    # 8 gambar paper
 ├── simulation/attack_sim.py               # generator event serangan (Port Scan, Brute Force, DoS, Web)
-├── docker/                                # Dockerfile + docker-compose.yml (4 service)
+├── docker/                                # Dockerfile (dipakai compose root)
+├── docker-compose.yml                     # 4 service, path relatif root repo
 ├── artifacts/                             # model.pkl, model.onnx, model per-baseline
 ├── results/                               # semua metrik, alert JSONL, audit trail, dashboard
 ├── paper/                                 # hanya figures/ yang di-commit (sisanya di-.gitignore)
@@ -143,7 +144,7 @@ curl -s -X POST localhost:8000/predict \
 ### 3.5 Docker
 
 ```bash
-docker compose -f docker/docker-compose.yml up --build
+docker compose up --build
 ```
 
 Empat service (`layer3-ai`, `pipeline`, `layer4-siem`, `layer5-soar`) pada jaringan

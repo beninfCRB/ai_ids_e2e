@@ -12,10 +12,12 @@ Empat service dalam satu bridge network `aiids-net`:
 ## Menjalankan
 
 ```bash
-docker compose -f docker/docker-compose.yml up --build
+docker compose up --build
 ```
 
-Dataset tidak di-commit; mount atau unduh ke `./data/cicids2017_cleaned.csv` sebelum build
+Compose kini ada di root repo (`docker-compose.yml`) supaya Base Directory bawaan
+Coolify (`/`) langsung jalan. Dataset tidak di-commit; mount atau unduh ke
+`./data/cicids2017_cleaned.csv` sebelum build
 (image menyalin `src/`, `scripts/`, `simulation/`, `artifacts/`, `results/`).
 
 ## Healthcheck
