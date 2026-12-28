@@ -205,56 +205,90 @@ def index() -> HTMLResponse:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-IDS Layer 3 Inference Engine</title>
 <style>
-body{{font-family:ui-monospace,Menlo,Consolas,monospace;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#e6e6e6;background:#111}}
-#layout{{display:flex;gap:1.5rem;align-items:flex-start}}
-#sidebar{{width:300px;flex-shrink:0;background:#161616;border:1px solid #333;border-radius:6px;padding:.8rem;max-height:80vh;overflow-y:auto;position:sticky;top:2rem}}
+:root{{--bg:#0a0e17;--panel:#111827;--panel2:#0d1320;--line:#1e293b;--txt:#e2e8f0;--dim:#64748b;--acc:#38bdf8;--ok:#34d399;--warn:#fbbf24;--err:#f87171;--grad:linear-gradient(135deg,#38bdf8,#818cf8)}}
+*{{box-sizing:border-box}}
+body{{font-family:ui-monospace,Menlo,Consolas,monospace;margin:0;padding:0;color:var(--txt);background:var(--bg);background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(56,189,248,.12),transparent),radial-gradient(ellipse 60% 40% at 90% 110%,rgba(129,140,248,.08),transparent)}}
+#layout{{display:flex;gap:1.25rem;align-items:flex-start;max-width:1200px;margin:0 auto;padding:1.5rem 1rem}}
+#sidebar{{width:310px;flex-shrink:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;max-height:calc(100vh - 3rem);overflow-y:auto;position:sticky;top:1.5rem;box-shadow:0 8px 30px rgba(0,0,0,.4)}}
 #main{{flex:1;min-width:0}}
-h1{{font-size:1.2rem}} code{{background:#222;padding:.1rem .35rem;border-radius:4px}}
-table{{border-collapse:collapse;width:100%;margin:1rem 0}} td{{padding:.4rem .6rem;border-bottom:1px solid #333;vertical-align:top}}
-a{{color:#6cf}}
-.scn{{border-bottom:1px solid #2a2a2a}}
-.scn-head{{display:flex;justify-content:space-between;align-items:center;padding:.45rem .2rem;cursor:pointer;user-select:none}}
-.scn-head:hover{{background:#1f1f1f}}
-.scn-head .num{{color:#6cf;font-size:.78rem;margin-right:.5rem}}
-.scn-head .arrow{{color:#888;font-size:.7rem;transition:transform .15s}}
-.scn.open .scn-head .arrow{{transform:rotate(90deg)}}
-.scn-body{{display:none;padding:.2rem .2rem .6rem .2rem;font-size:.78rem;color:#bbb}}
-.scn.open .scn-body{{display:block}}
-.scn-body pre{{background:#000;border:1px solid #2a2a2a;border-radius:4px;padding:.5rem;overflow-x:auto;font-size:.7rem;color:#9c9;margin:.4rem 0;white-space:pre-wrap;word-break:break-all}}
-#term{{background:#000;border:1px solid #333;border-radius:6px;padding:.8rem;height:340px;overflow-y:auto;font-size:.85rem;line-height:1.5;white-space:pre-wrap;word-break:break-all}}
-#cmd{{width:100%;box-sizing:border-box;background:#000;color:#6f6;border:1px solid #333;border-radius:6px;padding:.6rem;font-family:inherit;font-size:.85rem}}
-.btn{{background:#222;color:#e6e6e6;border:1px solid #444;border-radius:4px;padding:.3rem .6rem;margin:.15rem;cursor:pointer;font-family:inherit;font-size:.78rem}}
-.btn:hover{{background:#333}}
-.out-ok{{color:#6f6}} .out-warn{{color:#fc6}} .out-err{{color:#f66}} .out-dim{{color:#888}}
+h1{{font-size:1.25rem;margin:.2rem 0}} h2{{font-size:.95rem;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;margin:1.4rem 0 .5rem}}
+code{{background:#1e293b;padding:.1rem .4rem;border-radius:4px;font-size:.85em}}
+table{{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.85rem}} td{{padding:.45rem .6rem;border-bottom:1px solid var(--line)}} tr:hover td{{background:#141d2e}}
+a{{color:var(--acc)}}
+.badge{{display:inline-block;background:var(--grad);color:#04121f;font-weight:700;font-size:.68rem;padding:.15rem .55rem;border-radius:99px;letter-spacing:.05em;vertical-align:middle}}
+#hero{{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.4rem;margin-bottom:1.25rem;box-shadow:0 8px 30px rgba(0,0,0,.4)}}
+#hero h1{{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.5rem}}
+#hero p{{color:var(--dim);margin:.4rem 0 0;font-size:.88rem}}
+#members{{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}}
+.member{{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.35rem .8rem;font-size:.8rem;transition:.15s}}
+.member:hover{{border-color:var(--acc);transform:translateY(-1px)}}
+.scn{{border-bottom:1px solid var(--line)}}
+.scn:last-child{{border-bottom:none}}
+.scn-head{{display:flex;justify-content:space-between;align-items:center;padding:.55rem .4rem;cursor:pointer;user-select:none;border-radius:6px;transition:.12s;font-size:.85rem}}
+.scn-head:hover{{background:#182234}}
+.scn-head .num{{color:var(--acc);font-size:.72rem;margin-right:.5rem;background:#0c1a28;padding:.1rem .45rem;border-radius:4px}}
+.scn-head .arrow{{color:var(--dim);font-size:.65rem;transition:transform .2s}}
+.scn.open .scn-head .arrow{{transform:rotate(90deg);color:var(--acc)}}
+.scn-body{{max-height:0;overflow:hidden;transition:max-height .25s ease;font-size:.78rem;color:#94a3b8}}
+.scn.open .scn-body{{max-height:400px}}
+.scn-body-inner{{padding:.1rem .4rem .7rem}}
+.scn-body pre{{background:#05080f;border:1px solid var(--line);border-radius:6px;padding:.55rem;overflow-x:auto;font-size:.68rem;color:#86efac;margin:.4rem 0;white-space:pre-wrap;word-break:break-all}}
+#termwrap{{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4)}}
+#termbar{{display:flex;align-items:center;gap:.4rem;padding:.55rem .9rem;background:var(--panel2);border-bottom:1px solid var(--line)}}
+.dot{{width:11px;height:11px;border-radius:50%}}
+#termtitle{{margin-left:.5rem;font-size:.75rem;color:var(--dim)}}
+#term{{padding:.9rem;height:360px;overflow-y:auto;font-size:.84rem;line-height:1.55;white-space:pre-wrap;word-break:break-all}}
+#cmdrow{{display:flex;border-top:1px solid var(--line)}}
+#prompt{{padding:.65rem .4rem .65rem .9rem;color:var(--ok);font-size:.85rem;user-select:none}}
+#cmd{{flex:1;background:transparent;color:var(--ok);border:none;outline:none;padding:.65rem .9rem .65rem 0;font-family:inherit;font-size:.85rem}}
+#cmd::placeholder{{color:#334155}}
+#btns{{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0}}
+.btn{{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:.4rem .75rem;cursor:pointer;font-family:inherit;font-size:.76rem;transition:.15s}}
+.btn:hover{{border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}}
+.btn.atk:hover{{border-color:var(--err);color:var(--err)}}
+.btn.go{{background:var(--grad);color:#04121f;font-weight:700;border:none}}
+.btn.go:hover{{filter:brightness(1.15);color:#04121f}}
+.out-ok{{color:var(--ok)}} .out-warn{{color:var(--warn)}} .out-err{{color:var(--err)}} .out-dim{{color:var(--dim)}}
+.out-line{{animation:fadein .25s ease}}
+@keyframes fadein{{{{from{{{{opacity:0;transform:translateY(3px)}}}}to{{{{opacity:1;transform:none}}}}}}}}
+.scorebar{{display:inline-block;width:120px;height:8px;background:#1e293b;border-radius:99px;overflow:hidden;vertical-align:middle;margin-left:.5rem}}
+.scorebar i{{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .5s ease}}
+@media(max-width:860px){{#layout{{flex-direction:column}}#sidebar{{width:100%;position:static;max-height:none}}}}
 </style></head><body>
 <div id="layout">
 <aside id="sidebar">
-<h1 style="font-size:.95rem;margin:.2rem 0 .6rem">Skenario Pengujian</h1>
+<h2 style="margin-top:0">Skenario Pengujian</h2>
 <div id="scn-list"><span class="out-dim">memuat...</span></div>
 </aside>
 <div id="main">
-<h1>AI-IDS Layer 3 Inference Engine</h1>
-<p>API deteksi intrusi berbasis machine learning (CICIDS2017, HistGradientBoosting).</p>
-<h2>Anggota Kelompok</h2>
-<ul>
-<li>Beni Nurfauzi</li>
-<li>Gilang Pratami</li>
-<li>M. Ricky Perdana</li>
-</ul>
+<div id="hero">
+<h1>AI-IDS Layer 3 Inference Engine <span class="badge">LIVE</span></h1>
+<p>Deteksi intrusi berbasis machine learning &middot; CICIDS2017 &middot; HistGradientBoosting &middot; 52 fitur</p>
+<div id="members">
+<span class="member">Beni Nurfauzi</span>
+<span class="member">Gilang Pratami</span>
+<span class="member">M. Ricky Perdana</span>
+</div>
+</div>
 <h2>Terminal Simulasi</h2>
-<p class="out-dim">Klik tombol untuk menjalankan perintah, atau ketik sendiri di bawah. Perintah: <code>help</code>, <code>health</code>, <code>stats</code>, <code>benign</code>, <code>attack &lt;keluarga&gt;</code> (port_scanning|brute_force|dos|web_attacks|bots), <code>all</code>, <code>clear</code>.</p>
+<div id="termwrap">
+<div id="termbar">
+<span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>
+<span id="termtitle">ai-ids@tugas4:~</span>
+</div>
 <div id="term"></div>
-<input id="cmd" placeholder="ketik perintah... (help)" autocomplete="off">
-<div style="margin:.5rem 0">
+<div id="cmdrow"><span id="prompt">$</span><input id="cmd" placeholder="ketik perintah... (help)" autocomplete="off" spellcheck="false"></div>
+</div>
+<div id="btns">
+<button class="btn go" onclick="run('all')">▶ Jalankan Semua</button>
 <button class="btn" onclick="run('health')">health</button>
 <button class="btn" onclick="run('stats')">stats</button>
 <button class="btn" onclick="run('benign')">benign</button>
-<button class="btn" onclick="run('attack port_scanning')">port_scanning</button>
-<button class="btn" onclick="run('attack brute_force')">brute_force</button>
-<button class="btn" onclick="run('attack dos')">dos</button>
-<button class="btn" onclick="run('attack web_attacks')">web_attacks</button>
-<button class="btn" onclick="run('attack bots')">bots</button>
-<button class="btn" onclick="run('all')">all</button>
+<button class="btn atk" onclick="run('attack port_scanning')">port_scanning</button>
+<button class="btn atk" onclick="run('attack brute_force')">brute_force</button>
+<button class="btn atk" onclick="run('attack dos')">dos</button>
+<button class="btn atk" onclick="run('attack web_attacks')">web_attacks</button>
+<button class="btn atk" onclick="run('attack bots')">bots</button>
 <button class="btn" onclick="run('clear')">clear</button>
 </div>
 <h2>Endpoint</h2>
@@ -267,7 +301,7 @@ const cmd = document.getElementById('cmd');
 let FLOWS = null;
 function print(text, cls) {{
   const d = document.createElement('div');
-  if (cls) d.className = cls;
+  d.className = 'out-line' + (cls ? ' ' + cls : '');
   d.textContent = text;
   term.appendChild(d);
   term.scrollTop = term.scrollHeight;
@@ -286,7 +320,8 @@ function showPredict(res) {{
   print(`-> HTTP ${{res.status}} (${{res.ms}} ms)`, res.status === 200 ? 'out-dim' : 'out-err');
   if (res.status !== 200) {{ printJSON(b); return; }}
   const sev = b.severity === 'critical' ? 'out-err' : (b.severity === 'high' ? 'out-warn' : 'out-ok');
-  print(`threat_score = ${{b.threat_score.toFixed(4)}}   severity = ${{b.severity}}`, sev);
+  const pct = Math.min(100, Math.round(b.threat_score * 100));
+  print(`threat_score = ${{b.threat_score.toFixed(4)}}  [${{'█'.repeat(Math.round(pct/5)).padEnd(20,'░')}}] ${{pct}}%  severity = ${{b.severity}}`, sev);
   print(`mitre = ${{b.mitre.technique_id}} (${{b.mitre.technique}})  family = ${{b.mitre.family}}  latency = ${{b.inference_latency_ms}} ms`, 'out-dim');
   const top = (b.xai.top_features || []).slice(0, 3).map(f => `${{f.feature}}: ${{f.contribution.toFixed(3)}}`).join('  ');
   print(`xai top: ${{top}}`, 'out-dim');
@@ -379,8 +414,15 @@ async function loadSidebar() {{
           ${{s.tujuan ? `<p>${{esc(s.tujuan)}}</p>` : ''}}
           ${{s.cmd ? `<pre>${{esc(s.cmd)}}</pre>` : ''}}
         </div>`;
-      div.querySelector('.scn-head').addEventListener('click', () => div.classList.toggle('open'));
+      div.querySelector('.scn-head').addEventListener('click', () => {{
+        const wasOpen = div.classList.contains('open');
+        document.querySelectorAll('.scn.open').forEach(x => x.classList.remove('open'));
+        if (!wasOpen) div.classList.add('open');
+      }});
+      div.style.opacity = '0';
+      div.style.transform = 'translateY(6px)';
       list.appendChild(div);
+      setTimeout(() => {{ div.style.transition = 'opacity .3s,transform .3s'; div.style.opacity = '1'; div.style.transform = 'none'; }}, 40 * data.indexOf(s));
     }}
   }} catch (e) {{
     document.getElementById('scn-list').textContent = 'gagal memuat skenario';
