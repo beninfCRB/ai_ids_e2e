@@ -176,6 +176,48 @@ def _alert(flow: Flow, score: float, top: list[dict], mitre: dict, latency_ms: f
 
 
 # ------------------------------------------------------------------- endpoints
+@app.get("/", include_in_schema=False)
+def index() -> HTMLResponse:
+    rows = "".join(
+        f"<tr><td><code>{m} {p}</code></td><td>{d}</td></tr>"
+        for p, m, d in [
+            ("/health", "GET", "Status service dan model"),
+            ("/stats", "GET", "Statistik inferensi (latensi p50/p95/p99)"),
+            ("/predict", "POST", "Prediksi satu flow (52 fitur CICIDS2017)"),
+            ("/predict_batch", "POST", "Prediksi banyak flow sekaligus"),
+        ]
+    )
+    return HTMLResponse(f"""<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-IDS Layer 3 Inference Engine</title>
+<style>
+body{{font-family:ui-monospace,Menlo,Consolas,monospace;max-width:760px;margin:3rem auto;padding:0 1rem;color:#e6e6e6;background:#111}}
+h1{{font-size:1.2rem}} code{{background:#222;padding:.1rem .35rem;border-radius:4px}}
+table{{border-collapse:collapse;width:100%;margin:1rem 0}} td{{padding:.4rem .6rem;border-bottom:1px solid #333;vertical-align:top}}
+a{{color:#6cf}}
+</style></head><body>
+<h1>AI-IDS Layer 3 Inference Engine</h1>
+<p>API deteksi intrusi berbasis machine learning (CICIDS2017, HistGradientBoosting).</p>
+<h2>Anggota Kelompok</h2>
+<ul>
+<li>Beni Nurfauzi</li>
+<li>Gilang Pratami</li>
+<li>M. Ricky Perdana</li>
+</ul>
+<h2>Endpoint</h2>
+<table>{rows}</table>
+<h2>Contoh Uji</h2>
+<pre>curl {''}https://tugas4.wiskaton.id/health
+
+curl -X POST https://tugas4.wiskaton.id/predict \\
+  -H "Content-Type: application/json" \\
+  -d '{{"features":{{"Destination Port":443,"Flow Duration":5000000,
+        "Total Fwd Packets":10,"Flow Packets/s":2000.0,
+        "Flow IAT Mean":500000.0}}}}'</pre>
+</body></html>""")
+
+
 @app.get("/health")
 def health() -> dict:
     return {
