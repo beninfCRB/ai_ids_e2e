@@ -13,6 +13,7 @@ dijalankan end-to-end pada dataset **CICIDS2017** (2.520.751 flow, 52 fitur + la
 | **L5 SOAR Response** | Playbook bertingkat (`observe → notify → contain`), **HITL gate**, whitelist, TTL rollback, audit trail | Python + JSONL audit |
 
 > Paper IEEE (8 halaman) ada di [`paper/main.pdf`](paper/main.pdf), sumber LaTeX di [`paper/main.tex`](paper/main.tex),
+> versi Indonesia di [`paper/artikel_id.docx`](paper/artikel_id.docx) (sumber [`paper/artikel_id.md`](paper/artikel_id.md)),
 > referensi terverifikasi (DOI) di [`paper/refs.bib`](paper/refs.bib).
 > Repositori: <https://github.com/beniNF/ai-ids-e2e>
 
@@ -68,7 +69,8 @@ ai-ids-e2e/
 ├── docker/                                # Dockerfile + docker-compose.yml (4 service)
 ├── artifacts/                             # model.pkl, model.onnx, model per-baseline
 ├── results/                               # semua metrik, alert JSONL, audit trail, dashboard
-├── paper/                                 # main.tex, main.pdf, refs.bib, figures/
+├── paper/                                 # main.tex, main.pdf, artikel_id.md/.docx, refs.bib, figures/
+│   └── build/                             # pipeline docx dua kolom (lihat build/README.md)
 └── data/                                  # (tidak di-commit) cicids2017_cleaned.csv
 ```
 
@@ -154,6 +156,7 @@ Empat service (`layer3-ai`, `pipeline`, `layer4-siem`, `layer5-soar`) pada jarin
 ```bash
 cd paper && tectonic main.tex     # atau: pdflatex main.tex && bibtex main && pdflatex main.tex (2x)
 python3 scripts/make_figures.py   # regenerasi 8 gambar dari results/
+bash build/build_docx.sh          # artikel_id.md -> artikel_id.docx (dua kolom, IEEE-style)
 ```
 
 ---
