@@ -404,17 +404,17 @@ curl -s -X POST https://tugas4.wiskaton.id/predict -H "Content-Type: application
 
 | No | Skenario | Status | Catatan |
 |----|----------|--------|---------|
-| 1 | Health check | ☐ | |
-| 2 | Prediksi benign | ☐ | |
-| 3 | Prediksi serangan | ☐ | |
-| 4 | Prediksi batch | ☐ | |
-| 5 | Statistik inferensi | ☐ | |
-| 6 | Validasi input | ☐ | |
-| 7 | End-to-end 5 layer | ☐ | |
-| 8 | Uji beban ringan | ☐ | |
-| 9 | Simulasi serangan terminal | ☐ | |
-| 10 | Uji curl manual | ☐ | |
-| 11 | Simulasi serangan per keluarga (curl) | ☐ | |
+| 1 | Health check | [ ] | |
+| 2 | Prediksi benign | [ ] | |
+| 3 | Prediksi serangan | [ ] | |
+| 4 | Prediksi batch | [ ] | |
+| 5 | Statistik inferensi | [ ] | |
+| 6 | Validasi input | [ ] | |
+| 7 | End-to-end 5 layer | [ ] | |
+| 8 | Uji beban ringan | [ ] | |
+| 9 | Simulasi serangan terminal | [ ] | |
+| 10 | Uji curl manual | [ ] | |
+| 11 | Simulasi serangan per keluarga (curl) | [ ] | |
 
 ---
 
