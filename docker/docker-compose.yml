@@ -4,7 +4,7 @@ services:
   # -----------------------------------------------------------------------
   layer3-ai:
     build:
-      context: .
+      context: ..
       dockerfile: docker/Dockerfile
     image: ai-ids/layer3-ai:1.0
     container_name: aiids-layer3-ai
@@ -17,7 +17,7 @@ services:
       PYTHONPATH: /app
     volumes:
       # mount results so the inference service can read/write evidence logs
-      - ./results:/app/results
+      - ../results:/app/results
     networks:
       - aiids-net
     restart: unless-stopped
@@ -35,7 +35,7 @@ services:
   # -----------------------------------------------------------------------
   pipeline:
     build:
-      context: .
+      context: ..
       dockerfile: docker/Dockerfile
     image: ai-ids/layer3-ai:1.0
     container_name: aiids-pipeline
@@ -47,8 +47,8 @@ services:
       AI_SERVICE_URL: http://layer3-ai:8000
       AIIDS_MODE: stream
     volumes:
-      - ./results:/app/results
-      - ./data:/app/data:ro
+      - ../results:/app/results
+      - ../data:/app/data:ro
     command: ["python3", "scripts/stream_runner.py", "--source", "replay", "--rate", "200", "--max", "20000"]
     networks:
       - aiids-net
@@ -60,7 +60,7 @@ services:
   # -----------------------------------------------------------------------
   layer4-siem:
     build:
-      context: .
+      context: ..
       dockerfile: docker/Dockerfile
     image: ai-ids/layer3-ai:1.0
     container_name: aiids-layer4-siem
@@ -69,7 +69,7 @@ services:
     environment:
       PYTHONPATH: /app
     volumes:
-      - ./results:/app/results
+      - ../results:/app/results
     command: ["python3", "src/layer4_siem/siem_service.py"]
     networks:
       - aiids-net
@@ -80,7 +80,7 @@ services:
   # -----------------------------------------------------------------------
   layer5-soar:
     build:
-      context: .
+      context: ..
       dockerfile: docker/Dockerfile
     image: ai-ids/layer3-ai:1.0
     container_name: aiids-layer5-soar
@@ -89,7 +89,7 @@ services:
     environment:
       PYTHONPATH: /app
     volumes:
-      - ./results:/app/results
+      - ../results:/app/results
     command: ["python3", "src/layer5_soar/soar_service.py"]
     networks:
       - aiids-net
