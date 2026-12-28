@@ -37,7 +37,7 @@
  },
  {
   "num": "Skenario 7",
-  "title": "Uji End-to-End 5 Layer (di server Coolify)",
+  "title": "Uji End-to-End 5 Layer (di server)",
   "tujuan": "menguji alur lengkap Layer 1 (data) → Layer 2 (ingestion) → Layer 3 (AI) → Layer 4 (SIEM) → Layer 5 (SOAR).",
   "cmd": "# 1. Cari container pipeline\ndocker ps | grep pipeline\n\n# 2. Jalankan stream runner (mengonsumsi dataset, mengirim ke layer3-ai)\ndocker exec -it <container-pipeline> python -m src.layer2_ingestion.stream_runner\n\n# 3. Amati hasil di folder results/ (dibagikan antar container)\ndocker exec <container-layer4> ls -la /app/results\ndocker exec <container-layer5> ls -la /app/results"
  },
