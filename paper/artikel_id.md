@@ -7,9 +7,7 @@ author:
   - "Anggota 3 — Magister Informatika (PJJ)"
 date: "2025"
 lang: id-ID
-toc: true
-toc-depth: 2
-numbersections: true
+numbersections: false
 linkcolor: black
 urlcolor: black
 geometry: margin=2.5cm
@@ -24,35 +22,26 @@ header-includes: |
   \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}
 ---
 
-\newpage
-
-**Abstrak** — Pusat operasi keamanan (SOC) menghadapi tiga masalah sekaligus: jumlah alert yang
-membengkak, model yang keputusannya sulit diaudit, dan playbook respons yang umumnya hitam-putih —
-sepenuhnya manual atau sepenuhnya otomatis, dua-duanya berisiko. Artikel ini melaporkan rancangan,
-implementasi, dan pengukuran sebuah sistem keamanan AI end-to-end yang menutup siklus dari
-pengumpulan paket sampai isolasi yang bisa dikembalikan. Prototipe dibagi menjadi lima lapisan:
-(1) pengumpulan data, (2) ingestion dan rekayasa fitur, (3) mesin inferensi AI, (4) korelasi SIEM, dan
-(5) mesin respons SOAR yang memakai tangga respons bertingkat dan gerbang persetujuan manusia
-(*human-in-the-loop*). Lapisan 3 memakai ansambel pohon gradient-boosting berbasis histogram yang
-dilatih pada 2.520.751 rekaman flow CICIDS2017; setiap alert membawa penjelasan oklusi per flow dan
-pemetaan teknik MITRE ATT&CK. Pada data uji tersisih, model mencapai Precision 0,9984, Recall 0,9996,
-F1 0,9990, dan laju positif palsu 0,18%; titik operasi hasil tuning mencapai Recall 0,9999 pada FPR
-0,49%. Dengan prevalensi kelas alami (16,93% serangan), model memperoleh F1 0,9958 dan FPR 0,16% pada
-ambang 0,5. Penskroran satu flow bermedian 2,75 ms dan 10,29 ms bila penjelasan ikut dihitung;
-throughput batch 254.793 flow/detik, sedangkan aliran penuh Lapisan 1–5 mencapai 147.378 flow/detik.
-Pada simulasi serangan empat keluarga yang diukur waktu, MTTD 0,25 detik untuk semua keluarga dan MTTR
-0,5 detik, termasuk satu jalur persetujuan manusia yang benar-benar dijalankan, satu penjaga daftar
-putih, dan satu rollback aksi isolasi. Kami membahas implikasi tata kelola menurut UU PDP No. 27/2022,
-keterauditan penjelasan, serta keterbatasan pelatihan pada satu dataset sintetis. Seluruh kode,
-container, dan skrip pengukuran dibuka di repositori publik agar setiap angka di artikel ini dapat
-direproduksi.
+**Abstrak** — Pusat operasi keamanan (SOC) bergulat dengan tiga masalah sekaligus: alert yang
+membengkak, model yang keputusannya sulit diaudit, dan playbook respons yang hitam-putih — manual
+sepenuhnya atau otomatis sepenuhnya. Artikel ini melaporkan rancangan, implementasi, dan pengukuran
+sistem keamanan AI end-to-end yang menutup siklus dari pengumpulan paket sampai isolasi yang bisa
+dikembalikan. Prototipe dibagi lima lapisan: pengumpulan data, ingestion dan ekstraksi fitur, mesin
+inferensi AI, korelasi SIEM, dan mesin respons SOAR bertingkat dengan gerbang persetujuan manusia.
+Lapisan 3 memakai ansambel gradient-boosting pada 2.520.751 flow CICIDS2017; setiap alert membawa
+penjelasan oklusi dan pemetaan MITRE ATT&CK. Pada data uji tersisih model mencapai F1 0,9990 dengan
+FPR 0,18% (F1 0,9958 dan FPR 0,16% pada prevalensi alami). Penskroran satu flow bermedian 2,75 ms,
+dan pada simulasi empat keluarga serangan MTTD 0,25 detik dengan MTTR 0,5 detik. Kami membahas
+tata kelola UU PDP No. 27/2022 serta keterbatasan pada satu dataset sintetis, dan membuka seluruh
+kode maupun skrip pengukuran agar setiap angka dapat direproduksi.
 
 **Kata kunci:** deteksi intrusi, explainable AI, SOAR, operasi keamanan, human-in-the-loop, MITRE
 ATT&CK, gradient boosting, respons insiden
 
-\newpage
 
-# Pendahuluan
+# I. Pendahuluan
+
+## Latar Belakang
 
 Riset deteksi intrusi modern hampir selalu melaporkan akurasi klasifikasi yang sangat tinggi pada
 dataset benchmark. Masalahnya, mayoritas berhenti di klasifier. Detektor yang mengeluarkan skor
@@ -86,12 +75,37 @@ korelasi SIEM, dan respons SOAR — lalu mengukurnya, bukan sekadar mengklaim. K
    Precision, Recall, F1, FPR, MTTD, dan MTTR, dengan repositori dan berkas pengukuran mentah
    dirilis bersama artikel.
 
-Sisa artikel ini disusun sebagai berikut. Bagian 2 meninjau karya terkait lalu merinci arsitektur
-dan antarmukanya. Bagian 3 menjelaskan metodologi dan protokol pengujian. Bagian 4 melaporkan hasil
-pengukuran dan pembahasannya, termasuk tata kelola dan keterbatasan. Bagian 5 menutup dengan
+## Rumusan Masalah
+
+Dari kesenjangan di atas, tugas ini dijawab lewat tiga pertanyaan penelitian:
+
+1. Bagaimana merancang arsitektur lima lapisan yang menyambungkan pengumpulan trafik, inferensi AI,
+   korelasi SIEM, dan respons SOAR dalam satu alur yang dapat dijalankan pada laboratorium
+   terisolasi berbasis container?
+2. Seberapa baik model gradient-boosting yang dilatih pada CICIDS2017 bekerja pada prevalensi kelas
+   alami, dan apakah penjelasan oklusi per flow cukup untuk mendukung keputusan analis?
+3. Apakah tangga respons bertingkat dengan gerbang persetujuan manusia, penjaga daftar putih, dan
+   isolasi berbatas TTL dapat memenuhi target MTTD dan MTTR tanpa melanggar tata kelola data
+   pribadi menurut UU PDP No. 27/2022?
+
+Tujuan tugas ini adalah menghadirkan prototipe end-to-end yang terukur, membuktikan tiap lapisan
+benar-benar berjalan bersama, dan melaporkan hasilnya secara jujur — termasuk keterbatasannya.
+
+## Ruang Lingkup
+
+Ruang lingkup dibatasi pada trafik jaringan berbasis flow dari dataset CICIDS2017, empat keluarga
+serangan yang disimulasikan (brute force, port scanning, DoS, dan DDoS), serta respons pada lapisan
+jaringan (peringatan, eskalasi ke analis, dan pemblokiran IP yang dapat dikembalikan). Penanganan
+pada host, deteksi berbasis payload, dan fase eradication–recovery tidak termasuk. Pengujian evasion
+seperti slow-rate atau low-and-slow attack juga berada di luar lingkup dan diakui sebagai
+keterbatasan.
+
+Sisa artikel ini disusun sebagai berikut. Bagian II meninjau karya terkait lalu merinci arsitektur
+dan antarmukanya. Bagian III menjelaskan metodologi dan protokol pengujian. Bagian IV melaporkan
+hasil pengukuran dan pembahasannya, termasuk tata kelola dan keterbatasan. Bagian V menutup dengan
 kesimpulan.
 
-# Tinjauan Pustaka dan Arsitektur Sistem
+# II. Tinjauan Pustaka dan Arsitektur Sistem
 
 ## Karya Terkait
 
@@ -106,7 +120,7 @@ Maseer dkk. [@maseer2021benchmarking] membandingkan detektor berbasis anomali pa
 dan menemukan bahwa ansambel pohon konsisten mengungguli metode berbasis jarak maupun densitas.
 Temuan keduanya sama penting: hasil sangat bergantung pada preprocessing dan pada cara data
 dipecah. Peringatan inilah yang membuat kami memisahkan evaluasi "resampled" dan "prevalensi alami"
-di Bagian 4.
+di Bagian IV.
 
 Pohon keputusan gradient-boosted [@chen2016xgboost] dan implementasi berbasis histogram di
 scikit-learn [@pedregosa2011sklearn] adalah pilihan pragmatis untuk deteksi tingkat flow. Keduanya
@@ -227,7 +241,7 @@ Untuk rencana deployment di server, topologi ini cocok dengan platform seperti C
 repository menjadi sumber empat service Compose, Let's Encrypt menangani TLS di depan, dan hanya
 `layer3-ai` yang perlu diekspos ke publik. Kami membahas penyesuaian yang diperlukan pada bagian rencana deployment di akhir artikel.
 
-# Metodologi
+# III. Metodologi
 
 ## Dataset dan Preprocessing
 
@@ -328,7 +342,11 @@ latensi terukur, kelima tahap dieksekusi, dan tidak ada persetujuan tersisa di a
 **Tahap 4 — Tuning.** Sapuan ambang dan pemilihan titik operasi yang dijelaskan di atas; ditambah
 benchmark latensi jalur satu-flow dan batch, serta aliran hidup 5.000 flow melalui layanan HTTP.
 
-# Hasil dan Pembahasan
+Di luar empat tahap itu tidak ada uji evasion (*slow-rate*, *low-and-slow*, atau upaya membalik
+atribusi penjelasan). Rencana pengujian semacam itu kami cantumkan pada subbagian keterbatasan dan
+rencana lanjutan, bukan sebagai klaim hasil.
+
+# IV. Hasil dan Pembahasan
 
 ## Kinerja Deteksi
 
@@ -550,7 +568,9 @@ luar lingkup prototipe ini.
 dapat dikaitkan dengan orang yang teridentifikasi, sehingga termasuk lingkup UU Perlindungan Data
 Pribadi (UU PDP No. 27/2022) [@uupdp2022]. Tiga pilihan desain mengikuti dari situ. (i)
 *Minimisasi*: pipeline menyimpan fitur turunan flow dan rekaman audit, bukan payload; vektor fitur
-tidak punya field konten. (ii) *Keterauditan*: setiap aksi otomatis dicatat bersama alasannya
+tidak punya field konten. Alamat IP pada catatan insiden dipakai apa adanya selama masa retensi,
+lalu di-anonimkan dengan cara memetakan ke pengenal semu sebelum arsip jangka panjang disimpan.
+(ii) *Keterauditan*: setiap aksi otomatis dicatat bersama alasannya
 (Listing 2), mendukung tinjauan insiden maupun pemeriksaan retrospektif mengapa sebuah aksi
 diambil. (iii) *Akuntabilitas manusia*: penjelasan XAI plus gerbang HITL menjaga manusia yang
 bernama tetap berada di loop keputusan untuk setiap aksi yang memengaruhi ketersediaan.
@@ -560,9 +580,12 @@ bernama tetap berada di loop keputusan untuk setiap aksi yang memengaruhi keters
 dan divalidasi tetapi belum dieksekusi. (3) Penjelasan memakai oklusi, yang tidak faithfulness-exact
 seperti SHAP dan bisa menyesatkan untuk fitur yang berkorelasi. (4) Simulasi memakai jam virtual,
 sehingga MTTD/MTTR adalah angka *lower bound* dari implementasi ini, bukan hasil lapangan. (5)
-`IptablesDriver` diuji hanya pada tingkat unit; produksi memerlukan verifikasi firewall nyata.
+`IptablesDriver` diuji hanya pada tingkat unit; produksi memerlukan verifikasi firewall nyata. (6)
+Tidak ada uji evasion: serangan *slow-rate* atau *low-and-slow* yang meniru laju trafik normal belum
+kami coba, sehingga klaim deteksi hanya berlaku untuk pola serangan berkecepatan penuh seperti yang
+ada di CICIDS2017.
 
-# Kesimpulan
+# V. Kesimpulan
 
 Kami merancang, mengimplementasikan, dan mengukur sistem keamanan AI end-to-end yang menutup siklus
 dari pengumpulan flow sampai isolasi yang bisa dikembalikan. Sistemnya lima lapisan dengan kontrak
@@ -603,6 +626,16 @@ lebih aman), dan `DryRunDriver` diganti `IptablesDriver` hanya setelah uji isola
 Detail operasionalnya (perintah curl, variabel lingkungan, rotasi log) kami kumpulkan di
 `docs/COOLIFY.md` pada repositori.
 
+## Pengembangan Lanjutan
+
+Enam arah berikut kami susun sebagai kelanjutan dari keterbatasan yang baru saja disebut: (a)
+deployment mode bayangan pada jaringan kampus dengan pelatihan ulang berkala dan pemantauan drift;
+(b) evaluasi adversarial berikut uji evasion slow-rate untuk mengukur seberapa jauh model tetap
+andal ketika penyerang menurunkan laju; (c) pemisahan penjelasan ke worker asinkron agar jalur
+request tetap di bawah target latensi; (d) pemetaan MITRE ATT&CK yang dipelajari per keluarga dan
+konteks flow; (e) uji `IptablesDriver` dan alur HITL dengan latensi analis nyata; dan (f) prosedur
+retensi serta anonimisasi yang lebih ketat, sejalan dengan UU PDP.
+
 # Ucapan Terima Kasih
 
 Penulis berterima kasih kepada staf mata kuliah PJ065 Cyber Security atas panduan tugas yang
@@ -613,7 +646,6 @@ membingkai karya ini, serta pemelihara dataset CICIDS2017 dan tumpukan open sour
 ::: {#refs}
 :::
 
-\newpage
 
 # Lampiran: Artefak dan Reproduksi
 
