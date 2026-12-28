@@ -22,3 +22,6 @@ paper/*.synctex.gz
 # Paper: only the figures are versioned, everything else in paper/ is ignored
 paper/*
 !paper/figures/
+
+# Docs (lokal saja)
+docs/
