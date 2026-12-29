@@ -12,12 +12,6 @@ dijalankan end-to-end pada dataset **CICIDS2017** (2.520.751 flow, 52 fitur + la
 | **L4 SIEM Correlation** | Jendela korelasi 60 s, agregasi per `src_ip`, pembentukan incident | Python (in-memory index + dashboard) |
 | **L5 SOAR Response** | Playbook bertingkat (`observe → notify → contain`), **HITL gate**, whitelist, TTL rollback, audit trail | Python + JSONL audit |
 
-> Artikel ilmiah (versi Inggris `main.pdf` 8 halaman dan versi Indonesia `artikel_id.docx` dua kolom)
-> beserta sumber, `refs.bib`, dan pipeline build-nya **tidak di-commit** — hanya `paper/figures/` yang
-> masuk repo (lihat `.gitignore`). Berkas artikel dilampirkan terpisah pada pengumpulan tugas.
-> Gambar artikel: [`paper/figures/`](paper/figures/).
-> Repositori: <https://github.com/beninfCRB/ai_ids_e2e>
-
 ---
 
 ## 1. Hasil Utama (diukur, bukan estimasi)
